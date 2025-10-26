@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Jollibee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --jollibee-red: #ff1a1a;
+            --jollibee-dark-red: #e60000;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }        .profile-header {
+            background: linear-gradient(135deg, var(--jollibee-red) 0%, var(--jollibee-dark-red) 100%);
+            color: white;
+            padding: 7rem 0 8rem;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: -6rem;
+        }
+
+        .profile-header::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            right: -10%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(-3deg);
+        }
+
+        .points-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .points-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .points-value {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .order-item {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--jollibee-red);
+        }
+
+        .order-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .rewards-card {
+            background: linear-gradient(to right bottom, #fff, #f8f9fa);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .rewards-card:hover {
+            border-color: var(--jollibee-red);
+            transform: translateY(-3px);
+        }
+
+        .btn-redeem {
+            background: linear-gradient(45deg, var(--jollibee-red), var(--jollibee-dark-red));
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,26,26,0.2);
+        }
+
+        .btn-redeem:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,26,26,0.3);
+            background: linear-gradient(45deg, var(--jollibee-dark-red), var(--jollibee-red));
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220,53,69,0.2);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220,53,69,0.3);
+            background: linear-gradient(45deg, #c82333, #dc3545);
+        }        .navbar {
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d) !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }        .nav-link {
+            font-weight: 500;
+            color: white !important;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="IMAGES/Joli pic/logo.jpg" alt="Jollibee Logo" height="35">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item">
+                        <button class="logout-btn" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-header">
+        <div class="container">            <h1 class="display-3 fw-bold mb-4">My Profile</h1>
+            <p class="lead fs-4 mb-0">Welcome back, <span id="userName" class="fw-bold">User</span>!</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row g-4">
+         
+            <div class="col-md-4">
+                <div class="points-card text-center">
+                    <h3 class="mb-4">My Points</h3>
+                    <div class="points-value mb-3" id="userPoints">0</div>
+                    <p class="text-muted">Points available for redemption</p>
+                </div>
+
+              
+                <div class="rewards-section">
+                    <h4 class="mb-3">Available Rewards</h4>
+                    <div class="rewards-card mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="mb-1">₱10 Discount</h5>
+                                <small class="text-muted">50 points needed</small>
+                            </div>
+                            <button class="btn btn-redeem" onclick="redeemPoints(50, 10)">Redeem</button>
+                        </div>
+                    </div>
+                    <div class="rewards-card mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="mb-1">₱20 Discount</h5>
+                                <small class="text-muted">100 points needed</small>
+                            </div>
+                            <button class="btn btn-redeem" onclick="redeemPoints(100, 20)">Redeem</button>
+                        </div>
+                    </div>
+                    <div class="rewards-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="mb-1">₱50 Discount</h5>
+                                <small class="text-muted">200 points needed</small>
+                            </div>
+                            <button class="btn btn-redeem" onclick="redeemPoints(200, 50)">Redeem</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+         
+            <div class="col-md-8">
+                <h3 class="mb-4">Order History</h3>
+                <div id="orderHistory"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser')) || { points: 0, orderHistory: [] };
+            document.getElementById('userName').textContent = currentUser.firstName || 'User';
+            document.getElementById('userPoints').textContent = currentUser.points || 0;
+            displayOrderHistory(currentUser.orderHistory || []);
+        });
+
+        function displayOrderHistory(orders) {
+            const historyContainer = document.getElementById('orderHistory');            if (!orders.length) {
+                historyContainer.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-shopping-bag text-muted mb-3" style="font-size: 3rem;"></i>
+                        <h4 class="text-muted">No Orders Yet</h4>
+                        <p class="text-muted mb-4">Start ordering delicious meals from our menu!</p>
+                        <a href="menu.html" class="btn btn-danger">Browse Menu</a>
+                    </div>`;
+                return;
+            }
+
+            orders.reverse().forEach(order => {
+                const orderElement = document.createElement('div');
+                orderElement.className = 'order-item';
+                orderElement.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Order #${order.id}</h5>
+                        <span class="badge bg-success">+${order.pointsEarned} pts</span>
+                    </div>
+                    <p class="text-muted mb-2">${new Date(order.date).toLocaleString()}</p>
+                    <hr>
+                    <div class="order-items mb-3">
+                        ${order.items.map(item => `
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>${item.name} x${item.quantity}</span>
+                                <span>₱${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <strong>Total Amount:</strong>
+                        <strong class="text-danger">₱${order.total.toFixed(2)}</strong>
+                    </div>
+                `;
+                historyContainer.appendChild(orderElement);
+            });
+        }
+
+        function redeemPoints(points, discountAmount) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser && currentUser.points >= points) {
+                currentUser.points -= points;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.setItem('appliedDiscount', discountAmount);
+                alert(`Successfully redeemed ₱${discountAmount} discount! Your new points balance is ${currentUser.points}`);
+                document.getElementById('userPoints').textContent = currentUser.points;
+                window.location.href = 'menu.html';
+            } else {
+                alert('Not enough points for this reward');
+            }
+        }
+
+        function handleLogout() {
+           
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const currentUserIndex = localStorage.getItem('currentUserIndex');
+
+            if (currentUser && currentUserIndex !== null) {
+               
+                users[currentUserIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+   
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('currentUserIndex');
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('appliedDiscount');
+            
+            window.location.href = 'index.html';
+        }
+    </script>
+    <!-- JotForm AI Agent Integration -->
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019a15c7a7907641a0a01286cabdcb746edc/embed.js'>
+    </script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Jollibee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/music-player.css" rel="stylesheet">
+    <style>
+        /* Floating Music Button Styles */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            pointer-events: auto;
+        }
+
+        #musicToggle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4),
+                        0 0 0 0 rgba(255, 0, 0, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d);
+            color: white;
+            border: 3px solid white;
+            position: relative;
+        }
+
+        #musicToggle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: rgba(255, 0, 0, 0.4);
+            z-index: -1;
+            animation: none;
+        }
+
+        #musicToggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        #musicToggle.playing {
+            animation: beat 1s infinite;
+            background: linear-gradient(-45deg, #ff0000, #ff4d4d, #ff0000, #ff4d4d);
+            background-size: 200% 200%;
+            animation: beat 1s infinite, gradient 2s ease infinite;
+        }
+
+        #musicToggle.playing::before {
+            animation: glow 1.5s infinite;
+        }
+
+        @keyframes glow {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.8),
+                            0 0 40px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.4;
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4),
+                            0 0 80px rgba(255, 0, 0, 0.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.8),
+                            0 0 40px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4);
+            }
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes beat {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            25% {
+                transform: scale(1.1);
+                box-shadow: 0 4px 20px rgba(255, 0, 0, 0.6);
+            }
+            40% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 4px 18px rgba(255, 0, 0, 0.5);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .lead {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+        .display-4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+       .navbar {
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d) !important;
+            margin-bottom: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand img {
+            transition: transform 0.3s;
+        }
+        .navbar-brand:hover img {
+            transform: scale(1.1);
+        }
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 16px !important;
+            border-radius: 20px;
+        }
+        .navbar .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .navbar .nav-link.active {
+            background: rgba(255,255,255,0.3);
+        
+        }
+        .hero-section {
+            background-color: #ffd700;
+            padding: 100px 0;
+            margin-top: 56px;
+        }
+        .history-section {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        .values-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        .milestone-card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        .milestone-card:hover {
+            transform: translateY(-5px);
+        }
+        .value-icon {
+            font-size: 2.5rem;
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+         .footer {
+            background: linear-gradient(45deg, #ff4d4d, #ff1a1a);
+            color: white;
+            padding: 3rem 0;
+        }
+        .footer h5 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer h5::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: rgba(255,255,255,0.5);
+        }
+        .footer p, .footer ul {
+            opacity: 0.9;
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .footer a:hover {
+            color: rgba(255,255,255,0.7);
+            padding-left: 5px;
+        }
+        .footer .social-icons a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 10px;
+            transition: transform 0.3s;
+        }
+        .footer .social-icons a:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm py-2">
+        <div class="container">            <a class="navbar-brand" href="index.html">
+                <img src="IMAGES/Joli pic/logo.jpg" alt="Jollibee Logo" height="45" class="my-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>            <div class="collapse navbar-collapse" id="navbarNav">
+                  <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+
+                </ul>    
+            </div>
+        </div>
+    </nav>
+
+    
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Our StoI. ry</h1>
+                    <p class="lead">From a humble ice cream parlor to becoming the Philippines' largest fast-food chain, Jollibee has been serving joy to families worldwide since 1978.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="IMAGES/HEADPIC/JOLI.jpg" alt="Jollibee Mascot" class="img-fluid rounded-circle">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="history-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Journey</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card milestone-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">1978</h5>
+                            <p class="card-text">Founded as an ice cream parlor, Jollibee began its journey in Cubao, Philippines.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card milestone-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">1980s</h5>
+                            <p class="card-text">Introduced the now-famous Chickenjoy and expanded across the Philippines.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card milestone-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Present</h5>
+                            <p class="card-text">Operating thousands of stores globally, bringing Filipino taste to the world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section class="values-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Our Values</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <i class="fas fa-heart value-icon"></i>
+                        <h4>Customer Focus</h4>
+                        <p>We put our customers' happiness at the heart of everything we do.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <i class="fas fa-star value-icon"></i>
+                        <h4>Excellence</h4>
+                        <p>We strive for excellence in our food quality and service.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <i class="fas fa-hands-helping value-icon"></i>
+                        <h4>Family Values</h4>
+                        <p>We treat everyone like family, from our employees to our customers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+     <footer class="footer mt-5">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5><i class="fas fa-utensils me-2"></i>About Jollibee</h5>
+                    <p>Your favorite fast-food chain serving joy to families worldwide since 1978.</p>
+                    <div class="social-icons mt-3">
+                        <a href="" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5><i class="fas fa-link me-2"></i>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="menu.html"><i class="fas fa-angle-right me-2"></i>Our Menu</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5><i class="fas fa-clock me-2"></i>Store Hours</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Monday - Friday:</strong> 7:00 AM - 11:00 PM</li>
+                        <li><strong>Saturday - Sunday:</strong> 8:00 AM - 12:00 AM</li>
+                        <li><strong>Holidays:</strong> 9:00 AM - 10:00 PM</li>
+                    </ul>
+                    <p class="mt-3">
+                        <i class="fas fa-phone me-2"></i>Delivery Hotline: #87000
+                    </p>
+                </div>
+            </div>
+           
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Music Player Elements -->
+    <div id="music-player-container">
+        <!-- Floating Music Button -->
+        <div class="music-control">
+            <button id="musicToggle" class="btn btn-danger rounded-circle">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+        
+        <!-- Audio Elements -->
+        <audio id="song1">
+            <source src="MUSIC/JOLLIBEE_BIDA_ANG_SAYA_LYRICS___BEE_DANCE_____Jollibee_Dance_____Jollibee_Song__(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song2">
+            <source src="MUSIC/JOLLY_JOLLY_LYRICS___JOLLIBEE_SONG___Jollibee_dance___Dancing_Jollibee___Singing_Jollibee(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song3">
+            <source src="MUSIC/JOLLIBEE I LOVE YOU SABADO LYRICS ( Bigger Lyrics on Screen ) Jollibee Song and Dance.mp3" type="audio/mp3">
+        </audio>
+        <audio id="song4">
+            <source src="MUSIC/IBA ANG SARAP SA JOLLIBEE LYRICS ( Jollibee Song  Jollibee Dance ) ( Dancing Jollibee ).mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- JotForm AI Agent -->
+    <script>
+        (function(w,d,s){
+            var j=d.createElement(s);
+            j.async=true;
+            j.src="https://cdn.jotfor.ms/js/ai-assistant/aiWidget.js";
+            d.getElementsByTagName('head')[0].appendChild(j);
+            w.JFAIWidget={company:"Jollibee Food Corporation",persona:"friendly and helpful customer service representative",knowledge:"Jollibee is a Filipino multinational chain of fast food restaurants that serves burgers, chicken joy, palabok, and other Filipino-inspired dishes. Known for its cheerful atmosphere and mascot.",tools:"- Check order status\n- View menu\n- Get store locations\n- Provide delivery information\n- Handle order modifications\n- Process refunds",botName:"Jollibee AI Assistant"};
+        })(window,document,'script');
+    </script>
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019a15c7a7907641a0a01286cabdcb746edc/embed.js'></script>
+
+    <!-- Music Control Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicToggle = document.getElementById('musicToggle');
+            const songs = [
+                document.getElementById('song1'),
+                document.getElementById('song2'),
+                document.getElementById('song3'),
+                document.getElementById('song4')
+            ];
+            let isPlaying = false;
+            let currentSong = -1; // Start at -1 so first click plays first song
+
+            // Function to stop all songs
+            function stopAllSongs() {
+                songs.forEach(song => {
+                    song.pause();
+                    song.currentTime = 0;
+                });
+            }
+
+            // Function to play next song
+            function playNextSong() {
+                stopAllSongs();
+                currentSong = (currentSong + 1) % songs.length;
+            }
+
+            // Toggle music button click handler
+            musicToggle.addEventListener('click', function() {
+                if (isPlaying) {
+                    stopAllSongs();
+                    musicToggle.classList.remove('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                } else {
+                    playNextSong(); // Change to next song
+                    songs[currentSong].play();
+                    musicToggle.classList.add('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+        });
+    </script>
+</body>
+</html>

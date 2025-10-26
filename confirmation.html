@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Jollibee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/music-player.css" rel="stylesheet">
+    <style>
+        .confirmation-card {
+            max-width: 600px;
+            margin: 2rem auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .success-icon {
+            font-size: 5rem;
+            color: #28a745;
+            animation: scaleIn 0.5s ease-in-out;
+        }
+        .order-number {
+            font-size: 1.2rem;
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .order-item {
+            border-bottom: 1px solid #eee;
+            padding: 0.75rem 0;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        .navbar {
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .step {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: #6c757d;
+        }
+        .step.completed {
+            color: #28a745;
+        }
+        .step.active {
+            background-color: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    
+    <nav class="navbar navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="IMAGES/Joli pic/logo.jpg" alt="Jollibee Logo" height="35">
+            </a>            <div class="progress-steps">
+                <div class="step completed"><i class="fas fa-shopping-cart"></i>Cart</div>
+                <div class="step completed"><i class="fas fa-credit-card"></i>Checkout</div>
+                <div class="step active"><i class="fas fa-check-circle"></i>Confirmation</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-5 pt-5">
+        <div class="confirmation-card bg-white p-4">
+            <div class="text-center mb-4">
+                <i class="fas fa-check-circle success-icon mb-3"></i>                <h2>Thank You for Your Order!</h2>
+                <p class="text-muted">Your order has been successfully placed</p>
+                <div class="order-number my-3" id="orderNumber"></div>
+                <p class="text-muted mb-0">Date: <span id="orderDate"></span></p>
+                <div class="alert alert-success mt-3">
+                    <i class="fas fa-star me-2"></i>
+                    You earned <span id="pointsEarned" class="fw-bold">0</span> points from this order!
+                </div>
+            </div>
+
+            <div class="order-details mt-4">
+                <h4 class="mb-3">Order Details</h4>
+                <div id="orderItems">
+
+                </div>
+
+                <div class="calculation-details mt-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span id="subtotal">₱0.00</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Delivery Fee</span>
+                        <span id="deliveryFee">₱49.00</span>
+                    </div>                    <div class="d-flex justify-content-between mt-3 pt-3 border-top">
+                        <strong>Total</strong>
+                        <strong class="text-primary h4 mb-0" id="total">₱0.00</strong>
+                    </div>
+                </div>
+
+                <div class="delivery-info mt-4 p-3 bg-light rounded">
+                    <h5>Delivery Information</h5>
+                    <div id="deliveryDetails">
+                       
+                    </div>
+                    <div class="estimated-time mt-3">
+                        <i class="fas fa-clock text-primary me-2"></i>
+                        <span>Estimated delivery: 25-35 mins</span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="menu.html" class="btn btn-primary">
+                        <i class="fas fa-utensils me-2"></i>Order More
+                    </a>
+                    <a href="index.html" class="btn btn-outline-primary ms-2">
+                        <i class="fas fa-home me-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+        <script src="js/cart.js"></script>    
+    <script src="js/music-player.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const checkoutInfo = JSON.parse(localStorage.getItem('deliveryInfo')) || {};
+            const appliedDiscount = parseInt(localStorage.getItem('appliedDiscount')) || 0;
+             
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const deliveryFee = checkoutInfo.deliveryType === 'pickup' ? 0 : 49;
+            const total = subtotal + deliveryFee - appliedDiscount;
+
+            
+            const pointsEarned = Math.floor(total / 5);
+            document.getElementById('pointsEarned').textContent = pointsEarned;
+
+           
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                currentUser.points = (currentUser.points || 0) + pointsEarned;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+              
+                if (!currentUser.orderHistory) {
+                    currentUser.orderHistory = [];
+                }
+                
+                const order = {
+                    id: Date.now(),
+                    items: cart,
+                    total: total,
+                    pointsEarned: pointsEarned,
+                    date: new Date(),
+                    appliedDiscount: appliedDiscount
+                };
+                
+                currentUser.orderHistory.push(order);
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+
+         
+            const orderItems = document.getElementById('orderItems');
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="mb-0">${item.name}</h6>
+                            <small class="text-muted">Quantity: ${item.quantity}</small>
+                        </div>
+                        <span>₱${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                `;
+                orderItems.appendChild(itemElement);
+            });           
+            document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+            document.getElementById('deliveryFee').textContent = `₱${deliveryFee.toFixed(2)}`;
+            document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+
+            if (appliedDiscount > 0) {
+                const discountElement = document.createElement('div');
+                discountElement.className = 'd-flex justify-content-between mb-2';
+                discountElement.innerHTML = `
+                    <span class="text-muted">Discount Applied:</span>
+                    <span class="text-success">-₱${appliedDiscount.toFixed(2)}</span>
+                `;
+                document.querySelector('.calculation-details').insertBefore(
+                    discountElement, 
+                    document.querySelector('.calculation-details').lastElementChild
+                );
+            }
+
+            document.getElementById('orderNumber').textContent = 'Order #: JB' + Date.now().toString().slice(-6);
+            document.getElementById('orderDate').textContent = new Date().toLocaleString();
+
+            
+            localStorage.removeItem('cart');
+            localStorage.removeItem('appliedDiscount');
+            localStorage.removeItem('deliveryInfo');
+        });
+    </script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019a15c7a7907641a0a01286cabdcb746edc/embed.js'></script>
+</body>
+</html>
+    <!-- JotForm AI Agent -->
+    <script>
+        window.addEventListener('load', function() {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jotfor.ms/agent/embedjs/019a15c7a7907641a0a01286cabdcb746edc/embed.js';
+            script.async = true;
+            script.defer = true;
+            document.body.appendChild(script);
+        });
+    </script>
+</body>
+</html>

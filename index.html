@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jollibee - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/music-player.css" rel="stylesheet">
+    <style>
+        /* JotForm AI Agent Styles */
+        #jfCard {
+            z-index: 99999 !important;
+        }
+
+        /* Floating Music Button Styles */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9999;
+            pointer-events: auto;
+        }
+
+        #musicToggle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4),
+                        0 0 0 0 rgba(255, 0, 0, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d);
+            color: white;
+            border: 3px solid white;
+            position: relative;
+        }
+
+        #musicToggle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: rgba(255, 0, 0, 0.4);
+            z-index: -1;
+            animation: none;
+        }
+
+        #musicToggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        #musicToggle.playing {
+            animation: beat 1s infinite;
+            background: linear-gradient(-45deg, #ff0000, #ff4d4d, #ff0000, #ff4d4d);
+            background-size: 200% 200%;
+            animation: beat 1s infinite, gradient 2s ease infinite;
+        }
+
+        #musicToggle.playing::before {
+            animation: glow 1.5s infinite;
+        }
+
+        @keyframes glow {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.8),
+                            0 0 40px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.4;
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4),
+                            0 0 80px rgba(255, 0, 0, 0.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.8),
+                            0 0 40px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4);
+            }
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes beat {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            25% {
+                transform: scale(1.1);
+                box-shadow: 0 4px 20px rgba(255, 0, 0, 0.6);
+            }
+            40% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 4px 18px rgba(255, 0, 0, 0.5);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        h1, h2, h3, h4, h5, .menu-category-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .lead {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            font-size: 1.25rem;
+        }
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        .footer h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .carousel {
+            margin-top: 0;
+            background-color: #000;
+        }        .navbar {
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d) !important;
+            margin-bottom: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand img {
+            transition: transform 0.3s;
+        }
+        .navbar-brand:hover img {
+            transform: scale(1.1);
+        }
+        .navbar .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 16px !important;
+            border-radius: 20px;
+        }
+        .navbar .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .navbar .nav-link.active {
+            background: rgba(255,255,255,0.3);
+        }
+        .carousel-inner {
+            max-height: 100vh;
+            width: 100%;
+        
+        }
+        .carousel-item {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform .6s ease-in-out;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .carousel-fade .carousel-item {
+            opacity: 0;
+            transition-duration: .6s;
+            transition-property: opacity;
+        }
+        .carousel-fade .carousel-item.active {
+            opacity: 1;
+        }
+    
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+            opacity: 0.8;
+        }
+        .carousel-indicators {
+            bottom: 0;
+            z-index: 2;
+        }
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            padding: 1.5rem;
+        }
+        .footer {
+            background: linear-gradient(45deg, #ff4d4d, #ff1a1a);
+            color: white;
+            padding: 3rem 0;
+        }
+        .footer h5 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .footer h5::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: rgba(255,255,255,0.5);
+        }
+        .footer p, .footer ul {
+            opacity: 0.9;
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .footer a:hover {
+            color: rgba(255,255,255,0.7);
+            padding-left: 5px;
+        }
+        .footer .social-icons a {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-right: 10px;
+            transition: transform 0.3s;
+        }
+        .footer .social-icons a:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">            <a class="navbar-brand" href="index.html">
+                <img src="IMAGES/Joli pic/logo.jpg" alt="Jollibee Logo" height="45" class="my-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link fw-medium" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="about.html">About</a></li>
+                    <li class="nav-item" id="authLinks">
+                        <a class="nav-link fw-medium" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item" id="registerLink">
+                        <a class="nav-link fw-medium" href="register.html">Register</a>
+                    </li>
+                    <li class="nav-item d-none" id="profileLink">
+                        <a class="nav-link fw-medium" href="profile.html">Profile <span class="badge bg-success points-badge">0 pts</span></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>  
+    <div id="promoCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000" data-bs-wrap="true" data-bs-pause="false">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="IMAGES/HEADPIC/5.jpg" class="d-block w-100" alt="Jollibee Promo">
+            </div>
+            <div class="carousel-item">
+                <img src="IMAGES/HEADPIC/4.jpg" class="d-block w-100" alt="Jollibee Promo">
+            </div>
+            <div class="carousel-item">
+                <img src="IMAGES/HEADPIC/3.jpg" class="d-block w-100" alt="Jollibee Promo">
+            </div>
+            <div class="carousel-item">
+                <img src="IMAGES/HEADPIC/2.jpg" class="d-block w-100" alt="Jollibee Promo">
+            </div>
+            <div class="carousel-item">
+                <img src="IMAGES/HEADPIC/FRIST.jpg" class="d-block w-100" alt="Jollibee Promo">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+   
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1>Welcome to Jollibee!</h1>
+                    <p class="lead">Experience the joy of Jollibee's delicious meals</p>
+                    <a href="menu.html" class="btn btn-lg btn-primary">Order Now</a>
+                </div>
+                <div class="col-lg-6">
+                    <img src="IMAGES/HEADPIC/JOLI.jpg" class="img-fluid animated">
+                </div>
+            </div>
+        </div>
+    </section>   
+    <section class="featured-section">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Featured Menu</h2>
+                <a href="menu.html" class="btn btn-outline-primary">View All</a>
+            </div>
+            <div class="row g-4">
+        
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card menu-category h-100">
+                        <img src="IMAGES/HEADPIC/chicken nuggt.jpg" class="card-img-top" alt="Chicken Fillet">
+                        <div class="card-body">
+                            <h5 class="card-title">Chicken Fillet</h5>
+                            <a href="menu.html#chicken-fillet" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+                 <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card menu-category h-100">
+                        <img src="IMAGES/Joli pic/kidmeal.jpeg" class="card-img-top" alt="Kids Meals">
+                        <div class="card-body">
+                            <h5 class="card-title">Jollibee Kids Meals</h5>
+                            <a href="menu.html#kids-meals" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card menu-category h-100">
+                        <img src="IMAGES/HEADPIC/chicken nuggt.jpg" class="card-img-top" alt="Chicken Nuggets">
+                        <div class="card-body">
+                            <h5 class="card-title">Chicken Nuggets</h5>
+                            <a href="menu.html#nuggets" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card menu-category h-100">
+                        <img src="IMAGES/Joli pic/fries and sides.jpeg" class="card-img-top" alt="Fries & Sides">
+                        <div class="card-body">
+                            <h5 class="card-title">Fries & Sides</h5>
+                            <a href="menu.html#sides" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card menu-category h-100">
+                        <img src="IMAGES/Joli pic/iscrem.jpeg" class="card-img-top" alt="Desserts">
+                        <div class="card-body">
+                            <h5 class="card-title">Dessert</h5>
+                            <a href="menu.html#desserts" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card menu-category h-100">
+                        <img src="IMAGES/HEADPIC/softd.jpg" class="card-img-top" alt="Beverages">
+                        <div class="card-body">
+                            <h5 class="card-title">Beverages</h5>
+                            <a href="menu.html#beverages" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+    <footer class="footer mt-5">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5><i class="fas fa-utensils me-2"></i>About Jollibee</h5>
+                    <p>Your favorite fast-food chain serving joy to families worldwide since 1978.</p>
+                    <div class="social-icons mt-3">
+                        <a href="" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5><i class="fas fa-link me-2"></i>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="menu.html"><i class="fas fa-angle-right me-2"></i>Our Menu</a></li>
+                        <li><a href="#"><i class="fas fa-angle-right me-2"></i>About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5><i class="fas fa-clock me-2"></i>Store Hours</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Monday - Friday:</strong> 7:00 AM - 11:00 PM</li>
+                        <li><strong>Saturday - Sunday:</strong> 8:00 AM - 12:00 AM</li>
+                        <li><strong>Holidays:</strong> 9:00 AM - 10:00 PM</li>
+                    </ul>
+                    <p class="mt-3">
+                        <i class="fas fa-phone me-2"></i>Delivery Hotline: #87000
+                    </p>
+                </div>
+            </div>
+           
+        </div>
+    </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize carousel after main.js loads
+        document.addEventListener('DOMContentLoaded', function() {
+            var carousel = new bootstrap.Carousel(document.getElementById('promoCarousel'), {
+                interval: 3000,
+                wrap: true,
+                pause: false
+            });
+        });
+    </script>
+
+    <!-- Music Player Elements -->
+    <div id="music-player-container">
+        <!-- Floating Music Button -->
+        <div class="music-control">
+            <button id="musicToggle" class="btn btn-danger rounded-circle">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+        
+        <!-- Audio Elements -->
+        <audio id="song1">
+            <source src="MUSIC/JOLLIBEE_BIDA_ANG_SAYA_LYRICS___BEE_DANCE_____Jollibee_Dance_____Jollibee_Song__(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song2">
+            <source src="MUSIC/JOLLY_JOLLY_LYRICS___JOLLIBEE_SONG___Jollibee_dance___Dancing_Jollibee___Singing_Jollibee(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song3">
+            <source src="MUSIC/JOLLIBEE I LOVE YOU SABADO LYRICS ( Bigger Lyrics on Screen ) Jollibee Song and Dance.mp3" type="audio/mp3">
+        </audio>
+        <audio id="song4">
+            <source src="MUSIC/IBA ANG SARAP SA JOLLIBEE LYRICS ( Jollibee Song  Jollibee Dance ) ( Dancing Jollibee ).mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- JotForm AI Agent -->
+    <script>
+        (function(w,d,s){
+            var j=d.createElement(s);
+            j.async=true;
+            j.src="https://cdn.jotfor.ms/js/ai-assistant/aiWidget.js";
+            d.getElementsByTagName('head')[0].appendChild(j);
+            w.JFAIWidget={company:"Jollibee Food Corporation",persona:"friendly and helpful customer service representative",knowledge:"Jollibee is a Filipino multinational chain of fast food restaurants that serves burgers, chicken joy, palabok, and other Filipino-inspired dishes. Known for its cheerful atmosphere and mascot.",tools:"- Check order status\n- View menu\n- Get store locations\n- Provide delivery information\n- Handle order modifications\n- Process refunds",botName:"Jollibee AI Assistant"};
+        })(window,document,'script');
+    </script>
+
+    <!-- JotForm Embed -->
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019a15c7a7907641a0a01286cabdcb746edc/embed.js'></script>
+
+    <!-- Music Control Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicToggle = document.getElementById('musicToggle');
+            const songs = [
+                document.getElementById('song1'),
+                document.getElementById('song2'),
+                document.getElementById('song3'),
+                document.getElementById('song4')
+            ];
+            let isPlaying = false;
+            let currentSong = -1; // Start at -1 so first click plays first song
+
+            // Function to stop all songs
+            function stopAllSongs() {
+                songs.forEach(song => {
+                    song.pause();
+                    song.currentTime = 0;
+                });
+            }
+
+            // Function to switch to next song
+            function switchToNextSong() {
+                currentSong = (currentSong + 1) % songs.length;
+            }
+
+            // Toggle music button click handler
+            musicToggle.addEventListener('click', function() {
+                if (isPlaying) {
+                    stopAllSongs();
+                    musicToggle.classList.remove('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                } else {
+                    switchToNextSong(); // Move to next song before playing
+                    stopAllSongs();
+                    songs[currentSong].play();
+                    musicToggle.classList.add('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+        });
+    </script>
+</body>
+</html>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize carousel
+            var carousel = new bootstrap.Carousel(document.getElementById('promoCarousel'), {
+                interval: 3000,
+                wrap: true,
+                pause: false
+            });
+
+            // Check login status and update nav links
+            function updateNavLinks() {
+                const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                const authLinks = document.getElementById('authLinks');
+                const registerLink = document.getElementById('registerLink');
+                const profileLink = document.getElementById('profileLink');
+                
+                if (isLoggedIn && currentUser) {
+                    // User is logged in
+                    authLinks.classList.add('d-none');
+                    registerLink.classList.add('d-none');
+                    profileLink.classList.remove('d-none');
+                    
+                    const pointsBadge = document.querySelector('.points-badge');
+                    if (pointsBadge) {
+                        pointsBadge.textContent = `${currentUser.points || 0} pts`;
+                    }
+                } else {
+                    // User is not logged in
+                    authLinks.classList.remove('d-none');
+                    registerLink.classList.remove('d-none');
+                    profileLink.classList.add('d-none');
+                }
+            }
+
+            // Initial check when page loads
+            updateNavLinks();
+
+            // Listen for login/logout events
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'isLoggedIn' || e.key === 'currentUser') {
+                    updateNavLinks();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Jollibee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/checkout.css" rel="stylesheet">    
+    <link href="css/music-player.css" rel="stylesheet">
+    <style>
+        .navbar {
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d) !important;
+            margin-bottom: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }        .progress-steps {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding: 0.5rem 0;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .step.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .step.completed {
+            color: #ffd700;
+        }
+        .step i {
+            margin-right: 0.8rem;
+            font-size: 1.3rem;
+        }
+        .delivery-option {
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .delivery-option:hover {
+            transform: translateY(-2px);
+        }
+        .btn-check:checked + .delivery-option {
+            border-color: #dc3545;
+            background-color: #fff8f8;
+        }
+        .store-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-light">
+ 
+    <nav class="navbar navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="IMAGES/Joli pic/logo.jpg" alt="Jollibee Logo" height="35">
+            </a>            <div class="progress-steps">
+                <div class="step completed"><i class="fas fa-shopping-cart"></i>Cart</div>
+                <div class="step active"><i class="fas fa-credit-card"></i>Checkout</div>
+                <div class="step"><i class="fas fa-check-circle"></i>Confirmation</div>
+            </div>
+        </div>
+    </nav>
+
+
+    <main class="container mt-5 pt-4">
+        <form id="checkoutForm" class="needs-validation" novalidate>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <!-- Delivery Method -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Select Delivery Method</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="radio" class="btn-check" name="deliveryMethod" id="delivery" checked>
+                                    <label class="card delivery-option h-100" for="delivery">
+                                        <div class="card-body">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-motorcycle fs-3 me-3 text-danger"></i>
+                                                <div>
+                                                    <h6 class="mb-1">Home Delivery</h6>
+                                                    <p class="text-muted mb-0">25-35 mins</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="radio" class="btn-check" name="deliveryMethod" id="pickup">
+                                    <label class="card delivery-option h-100" for="pickup">
+                                        <div class="card-body">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-store fs-3 me-3 text-danger"></i>
+                                                <div>
+                                                    <h6 class="mb-1">Store Pickup</h6>
+                                                    <p class="text-muted mb-0">15-20 mins</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Delivery Fields -->
+                            <div id="deliveryFields" class="mt-4">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Delivery fee: ₱49.00
+                                </div>
+                            </div>
+
+             
+                            <div id="pickupFields" class="mt-4" style="display: none;">
+                               
+                                <div class="alert alert-success mt-3">
+                                    <i class="fas fa-check-circle me-2"></i>
+                                    No delivery fee for pickup orders
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                 
+                    <div class="card mb-4 delivery-address">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Delivery Information</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" name="firstName" required>
+                                    <div class="invalid-feedback">Please enter your first name</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" name="lastName" required>
+                                    <div class="invalid-feedback">Please enter your last name</div>
+                                </div>                                    <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">+63</span>
+                                        <input type="tel" class="form-control" name="phone" placeholder="Enter your phone number" required>
+                                    </div>
+                                    <div class="form-text text-muted">Example: 0917 123 4567 or 9171234567</div>
+                                    <div class="invalid-feedback">Please enter your phone number</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email (Optional)</label>
+                                    <input type="email" class="form-control" placeholder="For order updates">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Complete Address</label>
+                                    <input type="text" class="form-control mb-2" placeholder="House/Unit Number, Street Name" required>
+                                    <input type="text" class="form-control mb-2" placeholder="Barangay" required>
+                                    <div class="row g-2">
+                                        <div class="col-md-6">
+                                            <input type="text" class="form-control" placeholder="City" required>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Delivery Notes (Optional)</label>
+                                    <textarea class="form-control" rows="2" placeholder="Landmarks, gate color, specific directions"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                  
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Payment Method</h5>
+                            <div class="payment-options">
+                                <div class="form-check payment-option mb-3">
+                                    <input type="radio" class="form-check-input" name="payment" id="cod" checked>
+                                    <label class="form-check-label" for="cod">
+                                        <i class="fas fa-money-bill-wave me-2" ></i>
+                                        Cash on Delivery
+                                        <small class="text-muted d-block">Pay when you receive</small>
+                                    </label>
+                                </div>                                <div class="form-check payment-option mb-3">
+                                    <input type="radio" class="form-check-input" name="payment" id="gcash">                                    <label class="form-check-label" for="gcash">
+                                        <div class="d-flex align-items-center">
+                                            <img src="IMAGES/HEADPIC/gcas.jpg" style="height: 50px; width: 50px; object-fit: contain;" class="me-2">
+                                            <div>
+                                                GCash
+                                                <small class="text-muted d-block">Pay via GCash</small>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="form-check payment-option">
+                                    <input type="radio" class="form-check-input" name="payment" id="card">
+                                    <label class="form-check-label" for="card">
+                                        <i class="fas fa-credit-card me-2"></i>
+                                        Credit/Debit Card
+                                        <small class="text-muted d-block">Visa, Mastercard, JCB</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">Order Summary</h5>
+                            
+                   
+                            <div class="order-items mb-3" id="orderItems">
+                               
+                            </div>
+
+                            <hr>                            <div class="calculation-details">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="text-muted">Subtotal</span>
+                                    <span id="subtotal">₱0.00</span>
+                                </div>
+                                <div id="discountRow" class="d-flex justify-content-between mb-2" style="display: none;">
+                                    <span class="text-muted">Applied Discount</span>
+                                    <span id="appliedDiscount" class="text-success">-₱0.00</span>
+                                </div>                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="text-muted">Delivery Fee</span>
+                                    <span id="deliveryFee">₱49.00</span>
+                                </div>
+
+                                <div class="d-flex justify-content-between mb-3 total-amount">
+                                    <strong>Total</strong>
+                                    <strong class="text-primary h4 mb-0" id="total">₱0.00</strong>
+                                </div>
+
+                    
+                                <div class="delivery-estimate alert alert-light mb-3">
+                                    <i class="fas fa-clock text-primary me-2"></i>
+                                    <span>Estimated delivery: 25-35 mins</span>
+                                </div>
+
+                                                         
+                                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3" onclick="window.location.href='confirmation.html'">
+                                    Place Order
+                                </button>
+                                <a href="menu.html" class="btn btn-link w-100">
+                                    <i class="fas fa-arrow-left me-2"></i>
+                                    Back to Menu
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/cart.js"></script>
+
+    <!-- Music Player Elements -->
+    <div id="music-player-container">
+        <!-- Floating Music Button -->
+        <div class="music-control">
+            <button id="musicToggle" class="btn btn-danger rounded-circle">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+        
+        <!-- Audio Elements -->
+        <audio id="song1">
+            <source src="MUSIC/JOLLIBEE_BIDA_ANG_SAYA_LYRICS___BEE_DANCE_____Jollibee_Dance_____Jollibee_Song__(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song2">
+            <source src="MUSIC/JOLLY_JOLLY_LYRICS___JOLLIBEE_SONG___Jollibee_dance___Dancing_Jollibee___Singing_Jollibee(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song3">
+            <source src="MUSIC/JOLLIBEE I LOVE YOU SABADO LYRICS ( Bigger Lyrics on Screen ) Jollibee Song and Dance.mp3" type="audio/mp3">
+        </audio>
+        <audio id="song4">
+            <source src="MUSIC/IBA ANG SARAP SA JOLLIBEE LYRICS ( Jollibee Song  Jollibee Dance ) ( Dancing Jollibee ).mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- JotForm AI Agent -->
+    <script>
+        (function(w,d,s){
+            var j=d.createElement(s);
+            j.async=true;
+            j.src="https://cdn.jotfor.ms/js/ai-assistant/aiWidget.js";
+            d.getElementsByTagName('head')[0].appendChild(j);
+            w.JFAIWidget={company:"Jollibee Food Corporation",persona:"friendly and helpful customer service representative",knowledge:"Jollibee is a Filipino multinational chain of fast food restaurants that serves burgers, chicken joy, palabok, and other Filipino-inspired dishes. Known for its cheerful atmosphere and mascot.",tools:"- Check order status\n- View menu\n- Get store locations\n- Provide delivery information\n- Handle order modifications\n- Process refunds",botName:"Jollibee AI Assistant"};
+        })(window,document,'script');
+    </script>
+
+    <!-- Music Control Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicToggle = document.getElementById('musicToggle');
+            const songs = [
+                document.getElementById('song1'),
+                document.getElementById('song2'),
+                document.getElementById('song3'),
+                document.getElementById('song4')
+            ];
+            let isPlaying = false;
+            let currentSong = 0;
+
+            // Function to stop all songs
+            function stopAllSongs() {
+                songs.forEach(song => {
+                    song.pause();
+                    song.currentTime = 0;
+                });
+            }
+
+            // Function to play next song
+            function playNextSong() {
+                stopAllSongs();
+                currentSong = (currentSong + 1) % songs.length;
+                songs[currentSong].play();
+            }
+
+            // Add ended event listeners to all songs
+            songs.forEach(song => {
+                song.addEventListener('ended', playNextSong);
+            });
+
+            // Toggle music button click handler
+            musicToggle.addEventListener('click', function() {
+                if (isPlaying) {
+                    stopAllSongs();
+                    musicToggle.classList.remove('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                } else {
+                    stopAllSongs();
+                    songs[currentSong].play();
+                    musicToggle.classList.add('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+        });
+    </script>
+
+    <script>
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const appliedDiscount = parseInt(localStorage.getItem('appliedDiscount')) || 0;
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const deliveryFee = document.getElementById('delivery').checked ? 49 : 0;
+            const total = subtotal + deliveryFee - appliedDiscount;
+
+           
+            const discountRow = document.getElementById('discountRow');
+            const appliedDiscountSpan = document.getElementById('appliedDiscount');
+            if (appliedDiscount > 0) {
+                discountRow.style.display = 'flex';
+                appliedDiscountSpan.textContent = `-₱${appliedDiscount.toFixed(2)}`;
+            }           
+            document.getElementById('subtotal').textContent = `₱${subtotal.toFixed(2)}`;
+            document.getElementById('total').textContent = `₱${total.toFixed(2)}`;
+
+            
+            const deliveryInfo = {
+                firstName: document.querySelector('[name="firstName"]').value,
+                lastName: document.querySelector('[name="lastName"]').value,
+                phone: document.querySelector('[name="phone"]').value,
+                email: document.querySelector('[type="email"]').value,
+                address: document.querySelector('input[placeholder="House/Unit Number, Street Name"]').value,
+                barangay: document.querySelector('input[placeholder="Barangay"]').value,
+                city: document.querySelector('input[placeholder="City"]').value,
+                deliveryType: document.querySelector('input[name="deliveryMethod"]:checked').id,
+                appliedDiscount: appliedDiscount
+            };
+            
+            
+            localStorage.setItem('deliveryInfo', JSON.stringify(deliveryInfo));
+            
+            window.location.href = 'confirmation.html';
+        });
+    </script>
+</body>
+</html>

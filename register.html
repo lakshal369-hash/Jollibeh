@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Jollibee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/music-player.css" rel="stylesheet">
+    <style>
+        /* JotForm AI Agent Styles */
+        #jfCard {
+            z-index: 99999 !important;
+        }
+
+        /* Floating Music Button Styles */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 99999;
+            pointer-events: auto;
+        }
+        
+        #music-player-container {
+            position: relative;
+            z-index: 99999;
+        }
+
+        #musicToggle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4),
+                        0 0 0 0 rgba(255, 0, 0, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d);
+            color: white;
+            border: 3px solid white;
+            position: relative;
+        }
+
+        #musicToggle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: rgba(255, 0, 0, 0.4);
+            z-index: -1;
+            animation: none;
+        }
+
+        #musicToggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        #musicToggle.playing {
+            animation: beat 1s infinite;
+            background: linear-gradient(-45deg, #ff0000, #ff4d4d, #ff0000, #ff4d4d);
+            background-size: 200% 200%;
+            animation: beat 1s infinite, gradient 2s ease infinite;
+        }
+
+        #musicToggle.playing::before {
+            animation: glow 1.5s infinite;
+        }
+
+        @keyframes glow {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.8),
+                            0 0 40px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.4;
+                box-shadow: 0 0 30px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4),
+                            0 0 80px rgba(255, 0, 0, 0.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+                box-shadow: 0 0 20px rgba(255, 0, 0, 0.8),
+                            0 0 40px rgba(255, 0, 0, 0.6),
+                            0 0 60px rgba(255, 0, 0, 0.4);
+            }
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes beat {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            25% {
+                transform: scale(1.1);
+                box-shadow: 0 4px 20px rgba(255, 0, 0, 0.6);
+            }
+            40% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 4px 18px rgba(255, 0, 0, 0.5);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            }
+        }
+
+        body {
+            background: linear-gradient(135deg, #D31145, #E31837, #BF1134);
+            background-size: 300% 300%;
+            min-height: 100vh;
+            padding: 40px 0;
+            font-family: 'Poppins', sans-serif;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+        }
+
+        .page-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            padding: 3rem;
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+            animation: cardAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(-10deg) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(0) translateY(0);
+            }
+        }
+
+        .register-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(2deg) translateY(-5px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+        }
+
+        .register-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .register-card:hover::before {
+            left: 100%;
+        }        .register-card img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 8px 20px rgba(255,26,26,0.2));
+            border-radius: 50%;
+            padding: 10px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(255,26,26,0.15);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .form-control {
+            border-radius: 12px;
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            background: rgba(255,255,255,0.9);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-control:hover {
+            background: #fff;
+            border-color: #ffb3b3;
+        }
+
+        .form-control:focus {
+            border-color: #ff4d4d;
+            box-shadow: 0 0 0 3px rgba(255,77,77,0.25);
+            background: #fff;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff4d4d, #ff1a1a);
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 5px 20px rgba(255,77,77,0.4);
+            background: linear-gradient(45deg, #ff1a1a, #ff4d4d);
+        }
+
+        .btn-danger:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-danger::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            transform: scale(0);
+            transition: transform 0.6s;
+        }
+
+        .btn-danger:hover::before {
+            transform: scale(1);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 0.5rem;
+            transform: translateY(0);
+            transition: all 0.3s;
+        }
+
+        .form-control:focus + .form-label {
+            transform: translateY(-2px);
+        }
+
+        .text-danger {
+            background: linear-gradient(45deg, #ff4d4d, #ff1a1a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .text-danger:hover {
+            opacity: 0.8;
+            text-shadow: 0 2px 10px rgba(255,77,77,0.3);
+        }
+
+        h2 {
+            background: linear-gradient(45deg, #ff4d4d, #ff1a1a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="register-card">
+                    <div class="text-center mb-4">
+                        <img src="IMAGES/Joli pic/logo.jpg" alt="Jollibee Logo" height="60">
+                        <h2 class="mt-3">Create Account</h2>
+                    </div>
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 mb-3">Register</button>
+                        <p class="text-center mb-0">
+                            Already have an account? <a href="login.html" class="text-danger">Login here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function handleRegister(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+          
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            
+          
+            if (users.some(user => user.email === email)) {
+                alert('Email already registered');
+                return;
+            }
+            
+            
+            const newUser = {
+                id: Date.now(), 
+                fullName,
+                email,
+                password,
+                points: 0,
+                orderHistory: []
+            };
+            
+           
+            users.push(newUser);
+            
+           
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            alert('Registration successful! Please login.');
+            window.location.href = 'login.html';
+        }
+    </script>
+    <!-- Music Player Elements -->
+    <div id="music-player-container">
+        <!-- Floating Music Button -->
+        <div class="music-control">
+            <button id="musicToggle" class="btn btn-danger rounded-circle">
+                <i class="fas fa-music"></i>
+            </button>
+        </div>
+        
+        <!-- Audio Elements -->
+        <audio id="song1">
+            <source src="MUSIC/JOLLIBEE_BIDA_ANG_SAYA_LYRICS___BEE_DANCE_____Jollibee_Dance_____Jollibee_Song__(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song2">
+            <source src="MUSIC/JOLLY_JOLLY_LYRICS___JOLLIBEE_SONG___Jollibee_dance___Dancing_Jollibee___Singing_Jollibee(256k).mp3" type="audio/mp3">
+        </audio>
+        <audio id="song3">
+            <source src="MUSIC/JOLLIBEE I LOVE YOU SABADO LYRICS ( Bigger Lyrics on Screen ) Jollibee Song and Dance.mp3" type="audio/mp3">
+        </audio>
+        <audio id="song4">
+            <source src="MUSIC/IBA ANG SARAP SA JOLLIBEE LYRICS ( Jollibee Song  Jollibee Dance ) ( Dancing Jollibee ).mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <!-- JotForm AI Agent -->
+    <script>
+        (function(w,d,s){
+            var j=d.createElement(s);
+            j.async=true;
+            j.src="https://cdn.jotfor.ms/js/ai-assistant/aiWidget.js";
+            d.getElementsByTagName('head')[0].appendChild(j);
+            w.JFAIWidget={company:"Jollibee Food Corporation",persona:"friendly and helpful customer service representative",knowledge:"Jollibee is a Filipino multinational chain of fast food restaurants that serves burgers, chicken joy, palabok, and other Filipino-inspired dishes. Known for its cheerful atmosphere and mascot.",tools:"- Check order status\n- View menu\n- Get store locations\n- Provide delivery information\n- Handle order modifications\n- Process refunds",botName:"Jollibee AI Assistant"};
+        })(window,document,'script');
+    </script>
+
+    <!-- JotForm Embed -->
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019a15c7a7907641a0a01286cabdcb746edc/embed.js'></script>
+
+    <!-- Music Control Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicToggle = document.getElementById('musicToggle');
+            const songs = [
+                document.getElementById('song1'),
+                document.getElementById('song2'),
+                document.getElementById('song3'),
+                document.getElementById('song4')
+            ];
+            let isPlaying = false;
+            let currentSong = -1; // Start at -1 so first click plays first song
+
+            // Function to stop all songs
+            function stopAllSongs() {
+                songs.forEach(song => {
+                    song.pause();
+                    song.currentTime = 0;
+                });
+            }
+
+            // Function to switch to next song
+            function switchToNextSong() {
+                currentSong = (currentSong + 1) % songs.length;
+            }
+
+            // Toggle music button click handler
+            musicToggle.addEventListener('click', function() {
+                if (isPlaying) {
+                    stopAllSongs();
+                    musicToggle.classList.remove('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+                } else {
+                    switchToNextSong(); // Move to next song before playing
+                    stopAllSongs();
+                    songs[currentSong].play();
+                    musicToggle.classList.add('playing');
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+        });
+    </script>
+</body>
+</html>
